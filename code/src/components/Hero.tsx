@@ -8,7 +8,7 @@ import Link from "next/link";
 import arrow from "@/images/right-arrow 1.svg";
 import design from "@/images/Ellipse 2.svg";
 import { motion } from "framer-motion";
-import { trackButtonClick, trackConversion } from '@/lib/analytics';
+import { trackButtonClick } from '@/lib/analytics';
 
 const Hero = () => {
   const containerVariants = {
@@ -107,11 +107,11 @@ const Hero = () => {
             className="max-w-[768px] mt-6 text-center"
             variants={childVariants}
           >
-            ZenMicro is on a mission to simplify cloud cost management,
-            eliminating complexity and uncertainty. By delivering intelligent,
-            data-driven insights, we help businesses minimize risks, avoid
-            unforeseen costs, and maximize both efficiency and flexibility—so
-            they can focus on what truly matters.
+            ZenMicro is a small team of platform engineers on a mission to make
+            software delivery feel simple again. We help organizations improve
+            the efficiency of their CI/CD pipelines and Kubernetes platforms,
+            and we measure success by one thing: how much less your developers
+            have to think about infrastructure to ship great software.
           </motion.p>
 
 
@@ -119,32 +119,22 @@ const Hero = () => {
             className="flex sm:flex-row flex-col items-center gap-[16px] mt-10"
             variants={childVariants}
           >
-            <a
-              href="https://app.zenmicro.tech/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={"/contact-us"}
               className="flex px-6 py-3 rounded-[12px] bg-[#247CF8] font-normal text-white items-center"
-              onClick={(e) => {
-                e.preventDefault();
-                trackButtonClick('Get Started', 'hero_section');
-                trackConversion();
-                // Small delay to ensure tracking fires before navigation
-                setTimeout(() => {
-                  window.open('https://app.zenmicro.tech/', '_blank');
-                }, 100);
-              }}
+              onClick={() => trackButtonClick('Book a Consultation', 'hero_section')}
             >
-              Get Started
+              Book a Consultation
               <span>
                 <Image src={arrow} alt="Arrow" className="size-6" priority />
               </span>
-            </a>
+            </Link>
             <Link
-              href={"/contact-us"}
+              href={"/services"}
               className="flex px-6 py-3 rounded-[12px] bg-transparent font-normal text-white items-center border"
-              onClick={() => trackButtonClick('Contact Us', 'hero_section')}
+              onClick={() => trackButtonClick('Our Services', 'hero_section')}
             >
-              Contact Us
+              Our Services
             </Link>
           </motion.div>
 

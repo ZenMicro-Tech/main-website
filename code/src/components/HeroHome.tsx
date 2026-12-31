@@ -1,12 +1,15 @@
-
-
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import chart from "@/images/home/chart.png";
-import globe from "@/images/home/globe.png";
-import doller from "@/images/home/doller.png";
-import Image from "next/image";
+import { trackButtonClick } from "@/lib/analytics";
+
+const terminalLines = [
+  { text: "$ git push origin main", className: "text-white" },
+  { text: "✓ tests passed", className: "text-[#30cba1]" },
+  { text: "✓ image built, scanned & signed", className: "text-[#30cba1]" },
+  { text: "✓ synced to staging via GitOps", className: "text-[#30cba1]" },
+  { text: "→ promote to production when ready", className: "text-[#247CF8]" },
+];
 
 const HeroHome = () => {
   const containerVariants = {
@@ -14,190 +17,113 @@ const HeroHome = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.6,
+        staggerChildren: 0.4,
       },
     },
   };
 
   const childVariants = {
-    hidden: { opacity: 0, y: 80 },
+    hidden: { opacity: 0, y: 60 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
   };
 
-  const globeVariants = {
-    hidden: { opacity: 0, x: -200 },
-    visible: {
-      opacity: 1,
-      rotate: 45,
-      x: 0,
-      y: 120,
-      transition: {
-        duration: 2.5,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    },
-    hover: {
-      filter: "drop-shadow(0 0 25px rgba(48, 203, 161, 0.8))",
-
-      boxShadow: "0 0 30px 10px rgba(48, 203, 161, 0.4)",
-      transition: { duration: 0.3 },
-    },
-  };
-
-  const chartVariants = {
-    hidden: { opacity: 0, x: 150 },
-    visible: {
-      opacity: 1,
-      rotate: 45,
-      y: 120,
-      x: 0,
-      transition: {
-        duration: 2.5,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    },
-    hover: {
-      filter: "drop-shadow(0 0 25px rgba(254, 102, 136, 0.8))",
-
-      boxShadow: "0 0 30px 10px rgba(254, 102, 136, 0.4)",
-      transition: { duration: 0.3 },
-    },
-  };
-
-  const dollarVariants = {
-    hidden: { opacity: 0, y: -200, x: 0 },
-    visible: {
-      opacity: 1,
-      rotate: 45,
-      x: -64,
-      y: -70,
-      transition: {
-        duration: 2.5,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    },
-    hover: {
-      filter: "drop-shadow(0 0 25px rgba(53, 128, 255, 0.8))",
-
-      boxShadow: "0 0 30px 10px rgba(53, 128, 255, 0.4)",
-      transition: { duration: 0.3 },
-    },
-  };
-
-  const zoomAnimation = {
-    scale: [1, 1.1, 1],
-    transition: {
-      duration: 3,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "easeInOut",
-    },
+  const lineVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.4 } },
   };
 
   return (
     <div className="">
       <div className="md:py-20 pt-10 pb-20 text-white overflow-hidden relative container mx-auto">
-        <div className="flex flex-col md:grid md:grid-cols-2 grid-cols-1 gap-6 items-center justify-center md:flex-row">
-
+        <div className="flex flex-col md:grid md:grid-cols-2 grid-cols-1 gap-10 items-center justify-center md:flex-row">
           <motion.div
-            className="md:order-1 order-2"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <motion.h1
-              className="lg:text-[64px] md:text-[40px] sm:text-[30px] text-[24px] mb-6 homehero-title leading-[1.1] mt-10"
+            <motion.p
+              className="uppercase tracking-widest text-sm text-[#247CF8] mt-10 mb-4"
               variants={childVariants}
             >
-              Boost Your Savings with AI-Powered Cloud Optimization
+              Platform engineering consultancy
+            </motion.p>
+            <motion.h1
+              className="lg:text-[64px] md:text-[40px] sm:text-[30px] text-[28px] mb-6 homehero-title leading-[1.1]"
+              variants={childVariants}
+            >
+              Less to think about. More time to ship.
             </motion.h1>
-            <motion.p variants={childVariants}>
-              Is your cloud budget spiraling out of control? ZenMicro&apos;s
-              AI-driven intelligence helps you cut through the noise, instantly
-              surfacing the data that matters most. Gain clarity, eliminate
-              waste, and optimize your cloud resources effortlessly—so every
-              dollar works smarter, not harder
+            <motion.p variants={childVariants} className="text-white/80 text-lg">
+              ZenMicro makes CI/CD pipelines and Kubernetes platforms faster,
+              more reliable, and simpler to use. We lower the cognitive load on
+              your developers, so they can focus on the product instead of the
+              plumbing.
             </motion.p>
             <motion.div
-              className="flex items-center gap-[16px] mt-10"
+              className="flex flex-wrap items-center gap-[16px] mt-10"
               variants={childVariants}
             >
-              <a
-                href="https://app.zenmicro.tech/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex sm:px-6 px-3 sm:py-3 py-2 rounded-[12px] bg-[#247CF8] font-normal text-white items-center w-max"
-              >
-                Try It for Free
-              </a>
               <Link
-                href={"/contact-us"}
-                className="flex sm:px-6 px-3 sm:py-3 py-2 rounded-[12px] bg-transparent font-normal text-white items-center border w-max"
+                href="/contact-us"
+                className="flex sm:px-6 px-4 sm:py-3 py-2 rounded-[12px] bg-[#247CF8] hover:bg-[#1e6ad6] transition-colors font-normal text-white items-center w-max"
+                onClick={() => trackButtonClick("Book a Consultation", "home_hero")}
               >
-                Contact Us
+                Book a Consultation
+              </Link>
+              <Link
+                href="/services"
+                className="flex sm:px-6 px-4 sm:py-3 py-2 rounded-[12px] bg-transparent font-normal text-white items-center border w-max hover:bg-white/5 transition-colors"
+                onClick={() => trackButtonClick("Our Services", "home_hero")}
+              >
+                Our Services
               </Link>
             </motion.div>
           </motion.div>
 
-
           <motion.div
-            className="relative md:order-2 order-1"
-            animate={zoomAnimation}
-            initial="hidden"
-            whileInView="visible"
+            className="w-full"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <div className="relative">
-              <div className="flex items-center sm:gap-20 gap-10 justify-center">
-   
-                <motion.div
-                  variants={globeVariants}
-                  initial="hidden"
-                  animate="visible"
-                  whileHover="hover"
-                  className="card sm:size-32 size-24 rotate-45 bg-[#30cba1] rounded-2xl shadow-lg flex justify-center items-center cursor-pointer relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-[#30cba1] opacity-20 rounded-2xl transition-all duration-300 hover:opacity-40"></div>
-                  <Image
-                    src={globe || "/placeholder.svg"}
-                    alt="globe"
-                    className="sm:size-16 size-12 relative z-10"
-                  />
-                </motion.div>
-
-   
-                <motion.div
-                  variants={chartVariants}
-                  initial="hidden"
-                  animate="visible"
-                  whileHover="hover"
-                  className="card sm:size-32 size-24  rotate-45 bg-[#fe6688] rounded-2xl shadow-lg flex justify-center items-center cursor-pointer relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-[#fe6688] opacity-20 rounded-2xl transition-all duration-300 hover:opacity-40"></div>
-                  <Image
-                    src={chart || "/placeholder.svg"}
-                    alt="chart"
-                    className="sm:size-16 size-12 -rotate-45 relative z-10"
-                  />
-                </motion.div>
+            <div className="rounded-2xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
+                <span className="size-3 rounded-full bg-[#fe6688]" />
+                <span className="size-3 rounded-full bg-[#f5c451]" />
+                <span className="size-3 rounded-full bg-[#30cba1]" />
+                <span className="ml-3 text-xs text-white/50 font-mono">
+                  what your developers need to know
+                </span>
               </div>
-
-    
               <motion.div
-                variants={dollarVariants}
+                className="p-6 font-mono text-sm sm:text-base space-y-3"
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: { staggerChildren: 0.5, delayChildren: 0.9 },
+                  },
+                }}
                 initial="hidden"
-                animate="visible"
-                whileHover="hover"
-                className="sm:size-32 size-24  absolute sm:-top-[33px] sm:-translate-y-1/2 sm:left-1/2 left-[132px]  ms:-translate-x-1/2 top-[10px] rotate-45 bg-[#3580ff] rounded-2xl shadow-lg flex justify-center items-center cursor-pointer relative overflow-hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
               >
-                <div className="absolute inset-0 bg-[#3580ff] opacity-20 rounded-2xl  transition-all duration-300 hover:opacity-40"></div>
-                <Image
-                  src={doller || "/placeholder.svg"}
-                  alt="doller"
-                  className="sm:size-16 size-12 -rotate-45 relative z-10"
-                />
+                {terminalLines.map((line) => (
+                  <motion.p
+                    key={line.text}
+                    className={line.className}
+                    variants={lineVariants}
+                  >
+                    {line.text}
+                  </motion.p>
+                ))}
               </motion.div>
             </div>
+            <p className="text-white/50 text-sm mt-4 text-center">
+              The pipeline, the cluster, and the YAML are still there. Your
+              developers just don&apos;t have to carry them around.
+            </p>
           </motion.div>
         </div>
       </div>

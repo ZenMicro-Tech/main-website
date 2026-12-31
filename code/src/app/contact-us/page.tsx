@@ -4,11 +4,14 @@ import AboutContact from "@/components/AboutContact";
 import Image from "next/image";
 import design2 from "@/images/new/Ellipse 6.png";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "ZenMicro - Contact Us",
-  description: "Boost your savings with ZenMicro’s cloud resource optimization",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Talk to ZenMicro about improving your CI/CD pipelines and Kubernetes platform and reducing cognitive load for your developers.",
+  path: "/contact-us/",
+});
 
 const ContactUsPage = () => {
   return (

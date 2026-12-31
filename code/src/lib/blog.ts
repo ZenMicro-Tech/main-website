@@ -44,7 +44,11 @@ export function getAllPosts(): PostMeta[] {
   const posts = files
     .map((f) => readPostFile(f))
     .filter((p): p is Post => p !== null)
-    .map(({ content: _content, ...meta }) => meta)
+    .map((post): PostMeta => {
+      const meta: PostMeta & { content?: string } = { ...post };
+      delete meta.content;
+      return meta;
+    })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
   return posts;
 }

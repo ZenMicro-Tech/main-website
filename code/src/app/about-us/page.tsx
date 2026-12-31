@@ -6,18 +6,20 @@ import SoftwareDevelopment from "../../components/SoftwareDevelopment";
 // import Contact from "../../components/Contact";
 import AboutContact from "@/components/AboutContact";
 // import Footer from "@/components/Footer";
-import AboutUsFooter from "@/components/AboutUsFooter";
 import Image from "next/image";
 // import Footer from "../../components/Footer";
 import PageTracker from "@/components/PageTracker";
 
 import design2 from "@/images/new/Ellipse 6.png";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "ZenMicro - About Us",
-  description: "Boost your savings with ZenMicro’s cloud resource optimization",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "ZenMicro is a small team of platform engineers helping organizations improve CI/CD and Kubernetes efficiency and reduce developer cognitive load.",
+  path: "/about-us/",
+});
 
 const AboutUsPage = () => {
   return (

@@ -6,6 +6,7 @@ import f from "@/images/new/Frame 1566662601.png";
 import send from "@/images/send 1.svg";
 import emailjs from '@emailjs/browser';
 import { trackFormSubmission, trackContactSubmission } from '@/lib/analytics';
+import { contactCta } from '@/lib/content';
 
 const Contact = () => {
   const form = useRef<HTMLFormElement>(null);
@@ -74,9 +75,10 @@ const Contact = () => {
             className="lg:w-[486px] md:w-[300px] lg:h-auto md:h-full h-auto "
           />
           <div className="w-full  -mt-5">
-            <h2 className="md:text-[48px] sm:text-[24px] text-[20px] mb-12 font-semibold">
-              Get in touch
+            <h2 className="md:text-[48px] sm:text-[24px] text-[20px] mb-4 font-semibold">
+              {contactCta.title}
             </h2>
+            <p className="text-white/70 mb-8">{contactCta.description}</p>
             <form 
               ref={form}
               className="flex flex-col gap-6" 
@@ -117,7 +119,7 @@ const Contact = () => {
                 value={formData.message}
                 onChange={handleInputChange}
                 className="border bg-transparent focus:ring-2  focus:outline-none w-full h-[120px]  rounded-lg px-4 py-2 text-white placeholder-gray-400 shadow-sm resize-none"
-                placeholder="Message here.."
+                placeholder="What are you working on, and where is your delivery platform slowing you down?"
                 rows={4}
                 suppressHydrationWarning={true}
                 required

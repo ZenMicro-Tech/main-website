@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts, formatPostDate } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  title: "ZenMicro Blog",
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
   description:
-    "Insights on cloud cost optimization, FinOps, and getting the most out of your infrastructure.",
-};
+    "Insights on platform engineering, CI/CD, Kubernetes, and reducing cognitive load for developers.",
+  path: "/blog/",
+});
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
@@ -18,7 +20,7 @@ export default function BlogIndexPage() {
           The ZenMicro Blog
         </h1>
         <p className="text-white/70 text-lg">
-          Cloud cost optimization, FinOps, and infrastructure efficiency.
+          Platform engineering, CI/CD, Kubernetes, and developer experience.
         </p>
       </header>
 

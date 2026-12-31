@@ -8,7 +8,7 @@ import arrow from "@/images/right-arrow 1.svg";
 import design from "@/images/Ellipse 2.svg";
 import Link from "next/link";
 import { LiaTimesSolid } from "react-icons/lia";
-import { trackButtonClick, trackConversion } from '@/lib/analytics';
+import { trackButtonClick } from '@/lib/analytics';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -84,107 +84,54 @@ const Header = () => {
               >
                 Home
               </Link>
-              <Link
-                href="/solution-pricing"
-                className={`${
-                  isActive("/solution-pricing")
-                    ? "text-[#247CF8] font-bold text-[18px]"
-                    : ""
-                }`}
-                onClick={() => toggleMenu(false)}
-              >
-                Solution & Pricing
-              </Link>
-              <Link
-                href="/contact-us"
-                className={`${
-                  isActive("/contact-us")
-                    ? "text-[#247CF8] font-bold text-[18px]"
-                    : ""
-                }`}
-                onClick={() => toggleMenu(false)}
-              >
-                Contact Us
-              </Link>
+              {[
+                { href: "/services", label: "Services" },
+                { href: "/about-us", label: "About Us" },
+                { href: "/contact-us", label: "Contact Us" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`${
+                    isActive(link.href) || isActive(`${link.href}/`)
+                      ? "text-[#247CF8] font-bold text-[18px]"
+                      : ""
+                  }`}
+                  onClick={() => toggleMenu(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
 
               <div className="flex md:hidden gap-3 w-full flex-col">
-                <a
-                  href="https://app.zenmicro.tech/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex px-6 py-3 rounded-[12px] bg-transparent border-2 border-[#247CF8] font-normal text-white items-center justify-center"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    trackButtonClick('Login', 'header_mobile');
-                    toggleMenu(false);
-                    setTimeout(() => {
-                      window.open('https://app.zenmicro.tech/', '_blank');
-                    }, 100);
-                  }}
-                >
-                  Login
-                </a>
-                <a
-                  href="https://app.zenmicro.tech/signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact-us"
                   className="flex px-6 py-3 rounded-[12px] bg-[#247CF8] font-normal text-white items-center justify-center"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    trackButtonClick('Sign Up', 'header_mobile');
-                    trackConversion();
+                  onClick={() => {
+                    trackButtonClick('Book a Consultation', 'header_mobile');
                     toggleMenu(false);
-                    setTimeout(() => {
-                      window.open('https://app.zenmicro.tech/signup', '_blank');
-                    }, 100);
                   }}
                 >
-                  Sign Up
+                  Book a Consultation
                   <span>
                     <Image src={arrow} alt="Arrow" className="size-6" priority />
                   </span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
 
-          <div className={`hidden gap-3 ${
-            pathname === "/pricing" ? "hidden" : "md:flex"
-          }`}>
-            <a
-              href="https://app.zenmicro.tech/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex px-6 py-3 rounded-[12px] bg-transparent border-2 border-[#247CF8] font-normal text-white items-center justify-center hover:bg-[#247CF8]/10 transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                trackButtonClick('Login', 'header_desktop');
-                setTimeout(() => {
-                  window.open('https://app.zenmicro.tech/', '_blank');
-                }, 100);
-              }}
-            >
-              Login
-            </a>
-            <a
-              href="https://app.zenmicro.tech/signup"
-              target="_blank"
-              rel="noopener noreferrer"
+          <div className="hidden md:flex gap-3">
+            <Link
+              href="/contact-us"
               className="flex px-6 py-3 rounded-[12px] bg-[#247CF8] font-normal text-white items-center justify-center hover:bg-[#247CF8]/90 transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                trackButtonClick('Sign Up', 'header_desktop');
-                trackConversion();
-                setTimeout(() => {
-                  window.open('https://app.zenmicro.tech/signup', '_blank');
-                }, 100);
-              }}
+              onClick={() => trackButtonClick('Book a Consultation', 'header_desktop')}
             >
-              Sign Up
+              Book a Consultation
               <span>
                 <Image src={arrow} alt="Arrow" className="size-6" priority />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ import Image from "next/image";
 import design from "@/images/new/Ellipse 7.png";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { principles } from "@/lib/content";
 
 const SoftwareDevelopment = () => {
 
@@ -42,7 +43,7 @@ const SoftwareDevelopment = () => {
             className="flex justify-center items-center"
           >
             <h2 className="md:text-[48px] sm:text-[24px] text-[20px] mb-12 w-full text-center max-w-[500px] font-semibold">
-              Software Development Principles
+              How We Think About Platforms
             </h2>
           </motion.div>
 
@@ -67,13 +68,9 @@ const SoftwareDevelopment = () => {
                 <Image src={dashboard} className="w-10 h-10" alt="" />
               </div>
               <h4 className="mb-6 md:text-[32px] sm:text-[20px] text-[18px]">
-                User experience is of utmost importance
+                {principles[0].title}
               </h4>
-              <p>
-                Good features with a bad user experience is not acceptable. The
-                software must provide an enjoyable and rewarding user experience
-                even when a failure has occurred.
-              </p>
+              <p>{principles[0].description}</p>
             </motion.div>
 
 
@@ -86,12 +83,9 @@ const SoftwareDevelopment = () => {
                 <Image src={voice} className="w-10 h-10" alt="" />
               </div>
               <h4 className="mb-6 md:text-[32px] sm:text-[20px] text-[18px]">
-                Listen to the users
+                {principles[1].title}
               </h4>
-              <p>
-                We are committed to listening to and evaluating user feedback to
-                ensure we are adding maximum value as quickly as possible.
-              </p>
+              <p>{principles[1].description}</p>
             </motion.div>
 
 
@@ -104,13 +98,9 @@ const SoftwareDevelopment = () => {
                 <Image src={star} className="w-10 h-10" alt="" />
               </div>
               <h4 className="mb-6 md:text-[32px] sm:text-[20px] text-[18px]">
-                Practice what we preach
+                {principles[2].title}
               </h4>
-              <p>
-                The software we develop should be software that we use
-                ourselves. This will help us better understand the experiences
-                and needs of our customers.
-              </p>
+              <p>{principles[2].description}</p>
             </motion.div>
           </motion.div>
         </div>

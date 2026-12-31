@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import emailjs from '@emailjs/browser';
 import { trackFormSubmission, trackContactSubmission } from '@/lib/analytics';
+import { contactCta } from '@/lib/content';
 
 const AboutContact = () => {
   const pathname = usePathname();
@@ -113,11 +114,14 @@ const AboutContact = () => {
           />
           <div className="w-full">
             <motion.h2
-              className="md:text-[48px] sm:text-[24px] text-[20px] mb-12 font-semibold"
+              className="md:text-[48px] sm:text-[24px] text-[20px] mb-4 font-semibold"
               variants={childVariants}
             >
-              Get in touch
+              {contactCta.title}
             </motion.h2>
+            <motion.p className="text-white/70 mb-8" variants={childVariants}>
+              {contactCta.description}
+            </motion.p>
             <motion.form
               ref={form}
               className="flex flex-col gap-6"
@@ -155,7 +159,7 @@ const AboutContact = () => {
                 value={formData.message}
                 onChange={handleInputChange}
                 className="border bg-transparent focus:ring-2  focus:outline-none w-full h-[120px]  rounded-lg px-6 py-2 text-white placeholder-gray-400 shadow-sm resize-none"
-                placeholder="Message here.."
+                placeholder="What are you working on, and where is your delivery platform slowing you down?"
                 rows={4}
                 required
               />

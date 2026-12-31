@@ -23,7 +23,8 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — ZenMicro Blog`,
+    title: post.title,
+    alternates: { canonical: `/blog/${slug}/` },
     description: post.excerpt,
     openGraph: {
       title: post.title,

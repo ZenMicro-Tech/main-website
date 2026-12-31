@@ -6,8 +6,10 @@ import design2 from "@/images/new/Ellipse 6.png";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ZenMicro - Contact Us",
-  description: "Boost your savings with ZenMicro’s cloud resource optimization",
+  title: "Contact Us",
+  description:
+    "Talk to ZenMicro about improving your CI/CD pipelines and Kubernetes platform and reducing cognitive load for your developers.",
+  alternates: { canonical: "/contact-us/" },
 };
 
 const ContactUsPage = () => {

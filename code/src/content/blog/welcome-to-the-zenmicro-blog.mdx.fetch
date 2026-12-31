@@ -1,0 +1,27 @@
+---
+title: "Welcome to the ZenMicro Blog"
+date: "2026-05-19"
+excerpt: "Insights on platform engineering, CI/CD, Kubernetes, and reducing cognitive load for developers."
+author: "ZenMicro Team"
+cover: "/logo.png"
+tags: ["announcement", "platform-engineering"]
+draft: false
+---
+
+We're excited to launch the ZenMicro blog — a space to share what we're learning
+about platform engineering, CI/CD, Kubernetes, and the practices that keep
+modern engineering teams focused on shipping product instead of fighting
+infrastructure.
+
+## What you'll find here
+
+- **Practical guides** for making GitHub Actions pipelines faster and more reliable.
+- **Kubernetes and GitOps patterns** using Argo CD, Flux, Helm, Kustomize, and Terraform.
+- **Developer experience** ideas for reducing the cognitive load your platform puts on developers.
+
+## Getting started
+
+If your delivery platform is slowing your team down, [get in touch](/contact-us/).
+We'll talk through where developer time is going and what could change.
+
+Thanks for reading — more posts coming soon.

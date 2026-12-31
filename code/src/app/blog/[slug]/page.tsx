@@ -9,6 +9,8 @@ import rehypeSlug from "rehype-slug";
 import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
 import { getAllSlugs, getPostBySlug, formatPostDate } from "@/lib/blog";
+import { SITE_URL } from "@/lib/content";
+import { ogImage } from "@/lib/metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -29,10 +31,18 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: `${SITE_URL}/blog/${slug}/`,
+      siteName: "ZenMicro",
       type: "article",
       publishedTime: post.date,
       authors: post.author ? [post.author] : undefined,
-      images: post.cover ? [{ url: post.cover }] : undefined,
+      images: post.cover ? [{ url: post.cover }] : [ogImage],
+    },
+    twitter: {
+      card: "summary",
+      title: post.title,
+      description: post.excerpt,
+      images: post.cover ? [{ url: post.cover }] : [ogImage],
     },
   };
 }

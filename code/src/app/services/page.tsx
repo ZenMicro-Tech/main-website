@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import design1 from "@/images/Ellipse 2.svg";
 import design2 from "@/images/new/Ellipse 6.png";
 import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/Contact";
 import { SITE_URL, company, offerings, tools } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services: Platform Assessment, CI/CD Acceleration & Kubernetes Platform",
   description:
     "ZenMicro offers platform assessments, CI/CD acceleration, and Kubernetes platform engineering to reduce developer cognitive load. We work with GitHub Actions, Argo CD, Flux, EKS, GKE, AKS, Terraform, Helm, and Kustomize.",
-  alternates: { canonical: "/services/" },
-};
+  path: "/services/",
+});
 
 const servicesJsonLd = {
   "@context": "https://schema.org",

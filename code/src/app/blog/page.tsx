@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts, formatPostDate } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
     "Insights on platform engineering, CI/CD, Kubernetes, and reducing cognitive load for developers.",
-  alternates: { canonical: "/blog/" },
-};
+  path: "/blog/",
+});
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();

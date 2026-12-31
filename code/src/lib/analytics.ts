@@ -7,9 +7,9 @@ declare global {
     gtag?: (
       command: 'config' | 'event' | 'js' | 'set',
       targetId: string | Date,
-      config?: any
+      config?: unknown
     ) => void;
-    dataLayer?: any[];
+    dataLayer?: unknown[];
   }
 }
 
@@ -20,7 +20,7 @@ export const trackGAEvent = (
     event_category?: string;
     event_label?: string;
     value?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   }
 ) => {
   // Console log for development testing

@@ -6,7 +6,7 @@
 // Enhanced tracking functions with console logging
 export const trackGAEventTest = (
   eventName: string,
-  parameters?: { [key: string]: any }
+  parameters?: { [key: string]: unknown }
 ) => {
   console.log('🎯 GA Event Tracked:', {
     event: eventName,
@@ -21,7 +21,7 @@ export const trackGAEventTest = (
 
 export const trackGTMEventTest = (
   eventName: string,
-  eventData?: { [key: string]: any }
+  eventData?: { [key: string]: unknown }
 ) => {
   console.log('📊 GTM Event Pushed:', {
     event: eventName,

@@ -9,6 +9,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import GoogleAds from "@/components/GoogleAds";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, company, offerings, tools } from "@/lib/content";
+import { ogImage } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,34 +56,14 @@ export const metadata: Metadata = {
     description: company.summary,
     url: SITE_URL,
     siteName: "ZenMicro",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "ZenMicro Logo",
-      },
-      {
-        url: "/logoSquare.png",
-        width: 1200,
-        height: 1200,
-        alt: "ZenMicro Logo",
-      },
-    ],
+    images: [ogImage],
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "ZenMicro | CI/CD & Kubernetes Platform Engineering",
     description: company.summary,
-    images: [
-      {
-        url: "/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "ZenMicro Logo",
-      },
-    ],
+    images: [ogImage],
   },
   alternates: {
     types: {

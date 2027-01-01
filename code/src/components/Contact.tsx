@@ -1,14 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import React, { useState, useRef } from "react";
-import f from "@/images/new/Frame 1566662601.png";
-import send from "@/images/send 1.svg";
 import emailjs from '@emailjs/browser';
 import { trackFormSubmission, trackContactSubmission } from '@/lib/analytics';
 import { contactCta } from '@/lib/content';
 
-const Contact = () => {
+type ContactProps = {
+  formName?: string;
+  source?: string;
+  headingLevel?: "h1" | "h2";
+};
+
+const Contact = ({
+  formName = 'contact_form',
+  source = 'contact_form',
+  headingLevel: Heading = "h2",
+}: ContactProps) => {
   const form = useRef<HTMLFormElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -44,8 +51,8 @@ const Contact = () => {
           setMessage('Message sent successfully! We\'ll get back to you soon.');
           
           // Track successful form submission
-          trackFormSubmission('contact_form', true);
-          trackContactSubmission('contact_form');
+          trackFormSubmission(formName, true);
+          trackContactSubmission(source);
           
           setFormData({
             fullName: '',
@@ -58,7 +65,7 @@ const Contact = () => {
           setMessage('Failed to send message. Please try again later.');
           
           // Track failed form submission
-          trackFormSubmission('contact_form', false);
+          trackFormSubmission(formName, false);
         })
         .finally(() => {
           setIsLoading(false);
@@ -66,93 +73,110 @@ const Contact = () => {
     }
   };
   return (
-    <div className="">
-      <div className="md:py-12 py-10 text-white mx-auto container">
-        <div className="flex md:flex-row flex-col gap-6 relative items-center justify-center md:px-10 md:py-10 sm:px-3 sm:py-3 px-1 py-5 bg-[#fff]/[0.05]">
-          <Image
-            src={f}
-            alt=""
-            className="lg:w-[486px] md:w-[300px] lg:h-auto md:h-full h-auto "
-          />
-          <div className="w-full  -mt-5">
-            <h2 className="md:text-[48px] sm:text-[24px] text-[20px] mb-4 font-semibold">
-              {contactCta.title}
-            </h2>
-            <p className="text-white/70 mb-8">{contactCta.description}</p>
-            <form 
-              ref={form}
-              className="flex flex-col gap-6" 
-              suppressHydrationWarning={true}
-              onSubmit={sendEmail}
-            >
+    <section className="border-t border-line bg-navy-deep">
+      <div className="container grid gap-10 py-20 md:py-28 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <div>
+          <Heading className="section-title">{contactCta.title}</Heading>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
+            {contactCta.description}
+          </p>
+        </div>
+        <form
+          ref={form}
+          className="flex flex-col gap-5"
+          suppressHydrationWarning={true}
+          onSubmit={sendEmail}
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="fullName" className="mb-2 block text-sm font-medium">
+                Full name
+              </label>
               <input
+                id="fullName"
                 type="text"
                 name="fullName"
+                autoComplete="name"
                 value={formData.fullName}
                 onChange={handleInputChange}
-                className="border w-full h-[59px] bg-transparent rounded-lg px-6 text-white placeholder-gray-400"
-                placeholder="Full Name"
+                className="field"
                 suppressHydrationWarning={true}
                 required
               />
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                Email
+              </label>
               <input
+                id="email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="border w-full h-[59px] bg-transparent rounded-lg px-6 text-white placeholder-gray-400"
-                placeholder="Email"
+                className="field"
                 suppressHydrationWarning={true}
                 required
               />
-              <input
-                type="text"
-                name="companyName"
-                value={formData.companyName}
-                onChange={handleInputChange}
-                className="border w-full h-[59px] bg-transparent rounded-lg px-6 text-white placeholder-gray-400"
-                placeholder="Company Name"
-                suppressHydrationWarning={true}
-              />
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleInputChange}
-                className="border bg-transparent focus:ring-2  focus:outline-none w-full h-[120px]  rounded-lg px-4 py-2 text-white placeholder-gray-400 shadow-sm resize-none"
-                placeholder="What are you working on, and where is your delivery platform slowing you down?"
-                rows={4}
-                suppressHydrationWarning={true}
-                required
-              />
-              
-              {message && (
-                <div className={`text-center p-3 rounded-lg ${
-                  message.includes('successfully') 
-                    ? 'bg-green-500/20 text-green-300 border border-green-500/30' 
-                    : 'bg-red-500/20 text-red-300 border border-red-500/30'
-                }`}>
-                  {message}
-                </div>
-              )}
-              
-              <button 
-                type="submit"
-                disabled={isLoading}
-                className={`w-full h-[59px] rounded-lg px-6 flex justify-center items-center gap-[10px] transition-colors ${
-                  isLoading 
-                    ? 'bg-gray-500 cursor-not-allowed' 
-                    : 'bg-[#247cf8] hover:bg-[#1e6ad6]'
-                }`}
-                suppressHydrationWarning={true}
-              >
-                {isLoading ? 'SENDING...' : 'SEND NOW'}
-                {!isLoading && <Image src={send} alt="" />}
-              </button>
-            </form>
+            </div>
           </div>
-        </div>
+          <div>
+            <label htmlFor="companyName" className="mb-2 block text-sm font-medium">
+              Company name <span className="text-muted">(optional)</span>
+            </label>
+            <input
+              id="companyName"
+              type="text"
+              name="companyName"
+              autoComplete="organization"
+              value={formData.companyName}
+              onChange={handleInputChange}
+              className="field"
+              suppressHydrationWarning={true}
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm font-medium">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleInputChange}
+              className="field resize-y"
+              placeholder="What are you working on, and where is your delivery platform slowing you down?"
+              rows={5}
+              suppressHydrationWarning={true}
+              required
+            />
+          </div>
+
+          {message && (
+            <div
+              role="status"
+              className={`rounded-md border p-3 text-sm ${
+                message.includes('successfully')
+                  ? 'border-green-500/30 bg-green-500/10 text-green-300'
+                  : 'border-red-500/30 bg-red-500/10 text-red-300'
+              }`}
+            >
+              {message}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="btn btn-primary self-start disabled:cursor-not-allowed disabled:opacity-60"
+            suppressHydrationWarning={true}
+          >
+            {isLoading ? 'Sending...' : 'Send message'}
+          </button>
+        </form>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -4,24 +4,25 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import logo from "@/images/logo.png";
-import arrow from "@/images/right-arrow 1.svg";
-import design from "@/images/Ellipse 2.svg";
 import Link from "next/link";
-import { LiaTimesSolid } from "react-icons/lia";
+import { LuMenu, LuX } from "react-icons/lu";
 import { trackButtonClick } from '@/lib/analytics';
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/contact-us", label: "Contact Us" },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-
-  const toggleMenu = (shouldOpen: boolean) => {
-    setIsMenuOpen(shouldOpen);
-  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
     };
@@ -33,120 +34,75 @@ const Header = () => {
     };
   }, []);
 
-  const isActive = (path: string) => pathname === path;
+  // trailingSlash is enabled, so pathname can be "/contact-us/"
+  const isActive = (path: string) =>
+    (pathname.replace(/\/$/, "") || "/") === path;
+
+  const renderLinks = () =>
+    navLinks.map(({ href, label }) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={isActive(href) ? "page" : undefined}
+        className={`text-[15px] transition-colors hover:text-white ${
+          isActive(href) ? "font-medium text-white" : "text-muted"
+        }`}
+        onClick={() => setIsMenuOpen(false)}
+      >
+        {label}
+      </Link>
+    ));
+
+  const renderCta = (location: string, className = "") => (
+    <Link
+      href="/contact-us"
+      className={`btn btn-primary ${className}`}
+      onClick={() => {
+        trackButtonClick('Book a Consultation', location);
+        setIsMenuOpen(false);
+      }}
+    >
+      Book a Consultation
+    </Link>
+  );
 
   return (
-    <div className="fixed top-0 left-1/2 transform -translate-x-1/2 z-[40] w-full bg-black/30 backdrop-blur-[20px] shadow-2xl">
-      <div className="container mx-auto ">
-        <div className="flex justify-between items-center md:py-6 py-4 w-full">
-         
-          <Link href={"/"} className="relative Logo cursor-pointer">
-            <Image
-              src={logo}
-              alt="Logo"
-              className="md:w-[63px] w-[50px] md:h-[56px] h-[40px]"
-              priority
-            />
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-40 border-b border-line bg-navy-deep"
+    >
+      <div className="container flex h-[71px] items-center justify-between">
+        <div className="flex items-center gap-8 lg:gap-10">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Image src={logo} alt="" className="h-9 w-auto" priority />
+            <span className="text-lg font-semibold tracking-tight text-white">
+              ZenMicro
+            </span>
           </Link>
+          <nav className="hidden items-center gap-6 md:flex lg:gap-8">{renderLinks()}</nav>
+        </div>
 
-          <button
-            className="block md:hidden text-white text-2xl duration-500"
-            onClick={() => toggleMenu(!isMenuOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            ☰
-          </button>
+        {renderCta("header_desktop", "hidden md:inline-flex")}
 
-    
-          <div
-            ref={menuRef}
-            className={`fixed md:relative top-0 left-0 md:left-auto w-[300px] md:w-auto h-screen md:h-auto bg-[#23417c] md:bg-transparent items-center text-white transform transition-all duration-500 ease-in-out md:opacity-100 md:translate-x-0 md:visible ${
-              isMenuOpen
-                ? "opacity-100 translate-x-0 visible"
-                : "opacity-0 -translate-x-full invisible"
-            } md:flex md:gap-[40px]`}
-          >
-            {isMenuOpen && (
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                className="flex mt-5 justify-end w-full items-end pr-5"
-              >
-                <LiaTimesSolid className="text-xl" />
-              </button>
-            )}
-            <div className="flex flex-col md:flex-row gap-6 md:gap-[40px] items-center w-full md:w-auto p-6 md:p-0">
-              <Link
-                href="/"
-                className={` ${
-                  isActive("/") ? "text-[#247CF8] font-bold text-[18px]" : ""
-                }`}
-                onClick={() => toggleMenu(false)}
-              >
-                Home
-              </Link>
-              {[
-                { href: "/services", label: "Services" },
-                { href: "/about-us", label: "About Us" },
-                { href: "/contact-us", label: "Contact Us" },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`${
-                    isActive(link.href) || isActive(`${link.href}/`)
-                      ? "text-[#247CF8] font-bold text-[18px]"
-                      : ""
-                  }`}
-                  onClick={() => toggleMenu(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
+        <button
+          className="-mr-2 p-2 text-2xl text-white md:hidden"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <LuX /> : <LuMenu />}
+        </button>
+      </div>
 
-              <div className="flex md:hidden gap-3 w-full flex-col">
-                <Link
-                  href="/contact-us"
-                  className="flex px-6 py-3 rounded-[12px] bg-[#247CF8] font-normal text-white items-center justify-center"
-                  onClick={() => {
-                    trackButtonClick('Book a Consultation', 'header_mobile');
-                    toggleMenu(false);
-                  }}
-                >
-                  Book a Consultation
-                  <span>
-                    <Image src={arrow} alt="Arrow" className="size-6" priority />
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden md:flex gap-3">
-            <Link
-              href="/contact-us"
-              className="flex px-6 py-3 rounded-[12px] bg-[#247CF8] font-normal text-white items-center justify-center hover:bg-[#247CF8]/90 transition-colors"
-              onClick={() => trackButtonClick('Book a Consultation', 'header_desktop')}
-            >
-              Book a Consultation
-              <span>
-                <Image src={arrow} alt="Arrow" className="size-6" priority />
-              </span>
-            </Link>
+      {isMenuOpen && (
+        <div className="border-t border-line md:hidden">
+          <div className="container flex flex-col gap-6 py-6">
+            <nav className="flex flex-col gap-5">{renderLinks()}</nav>
+            {renderCta("header_mobile")}
           </div>
         </div>
-      </div>
-
-
-      <div className="absolute top-1/2 -translate-y-1/2 left-0 -z-10 md:flex hidden">
-        <Image
-          height={470}
-          width={470}
-          alt=""
-          src={design}
-          className="w-[470px] h-[470px] z-0 rotate-[44deg] blur-3xl"
-        />
-      </div>
-    </div>
+      )}
+    </header>
   );
 };
 

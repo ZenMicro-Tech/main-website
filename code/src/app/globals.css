@@ -2,19 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-@media screen and (min-width: 1024px) and (max-width: 1130px) {
-  .homehero-title {
-    font-size: 50px !important;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-white;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-light;
   }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sofia-sans), sans-serif;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border px-5 py-2.5 text-[15px] font-medium text-white transition-colors;
+  }
+  .btn-primary {
+    @apply border-brand bg-brand hover:border-brand-dark hover:bg-brand-dark;
+  }
+  .btn-secondary {
+    @apply border-white/25 hover:border-white/50 hover:bg-white/5;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .page-title {
+    @apply text-4xl leading-[1.1] md:text-5xl lg:text-6xl;
+  }
+  .section-title {
+    @apply text-3xl leading-tight md:text-4xl;
+  }
+  .field {
+    @apply w-full rounded-md border border-white/20 bg-navy-deep px-4 py-3 text-white placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand;
+  }
 }
 
 /* Blog post (MDX) content styling */
@@ -41,12 +63,12 @@ h6 {
   margin-bottom: 1.1rem;
 }
 .blog-content a {
-  color: #247CF8;
+  color: #6BA6FF;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .blog-content a:hover {
-  color: #4a96ff;
+  color: #fff;
 }
 .blog-content ul,
 .blog-content ol {

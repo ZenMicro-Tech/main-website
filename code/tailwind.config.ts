@@ -11,21 +11,32 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        navy: {
+          DEFAULT: "#0F1433",
+          deep: "#0A0E26",
+        },
+        surface: "#161C42",
+        line: "rgba(255, 255, 255, 0.12)",
+        muted: "#AEB6D3",
+        brand: {
+          DEFAULT: "#247CF8",
+          dark: "#1E6AD6",
+          light: "#6BA6FF",
+        },
       },
       container: {
         screens: {
-          DEFAULT: "1440px",
+          DEFAULT: "1200px",
         },
         center: true,
-        padding: "1.2rem",
+        padding: "1.5rem",
       },
      screens:{
       xs:"450px"
      },
      fontFamily: {
-
-      poppins: ['var(--font-poppins)', 'sans-serif'],
-      sofia: ['var(--font-sofia-sans)', 'sans-serif'],
+      sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+      mono: ['var(--font-geist-mono)', 'monospace'],
     },
     },
   },

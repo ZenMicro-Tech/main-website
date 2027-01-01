@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins, Sofia_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import { Suspense } from "react";
@@ -19,19 +19,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-const sofia_Sans = Sofia_Sans({
-  variable: "--font-sofia-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -115,7 +102,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable}  ${sofia_Sans.variable} antialiased bg-[#0F1433]`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-navy text-white`}
       >
         <JsonLd data={organizationJsonLd} />
         {/* Google Ads Conversion Tracking */}
@@ -127,9 +114,9 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         )}
-        <main className=" ">
+        <main className="flex min-h-screen flex-col">
           <Header />
-          <div className="pt-[100px] font-poppins">
+          <div className="flex-1 pt-[71px]">
             <Suspense fallback={<GlobalLoader />}>{children}</Suspense>
           </div>
           <footer>

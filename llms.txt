@@ -1,0 +1,25 @@
+# ZenMicro
+
+> ZenMicro is a platform engineering consultancy that makes CI/CD pipelines and Kubernetes platforms faster, more reliable, and simpler to use, so developers spend less mental energy on infrastructure and more on shipping product.
+
+We help engineering organizations reduce developer cognitive load. Most teams don't have a tooling problem; they have a complexity problem. Pipelines grow slow and fragile, Kubernetes configuration sprawls across repositories, and every developer is expected to understand YAML, Helm, Terraform, and cloud IAM just to ship a change. We assess where that complexity comes from, then design and build paved paths that hide it behind simple, well-documented defaults.
+
+Core focus: reducing developer cognitive load by improving the efficiency of CI/CD pipelines and Kubernetes platforms. Tools we work with: GitHub Actions, Argo CD, Flux, Amazon EKS, Google GKE, Azure AKS, Terraform, Helm, Kustomize.
+
+## Services
+
+- [Platform Assessment](https://zenmicro.tech/services/#platform-assessment): A focused, fixed-scope review of your CI/CD and Kubernetes setup that maps where developer time and attention are being lost, and produces a prioritized roadmap to fix it.
+- [CI/CD Acceleration](https://zenmicro.tech/services/#cicd-acceleration): Faster, more reliable pipelines built from reusable templates, so developers get quick feedback and never have to think about how their code gets built and released.
+- [Kubernetes Platform](https://zenmicro.tech/services/#kubernetes-platform): A standardized, GitOps-driven Kubernetes platform with golden paths, so developers deploy services without needing to become Kubernetes experts.
+
+## Company
+
+- [Home](https://zenmicro.tech/): Overview of ZenMicro, the problems we solve, our approach, and FAQs
+- [Services](https://zenmicro.tech/services/): Detailed scope, deliverables, and outcomes for each engagement
+- [About Us](https://zenmicro.tech/about-us/): Who we are, our values, and how we think about platforms
+- [Contact Us](https://zenmicro.tech/contact-us/): Start a conversation about your CI/CD or Kubernetes platform
+- [Full content for LLMs](https://zenmicro.tech/llms-full.txt): All site content in a single plain-text file
+
+## Blog
+
+- [Welcome to the ZenMicro Blog](https://zenmicro.tech/blog/welcome-to-the-zenmicro-blog/): Insights on platform engineering, CI/CD, Kubernetes, and reducing cognitive load for developers.

@@ -14,27 +14,27 @@ export default function BlogIndexPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
+    <div className="container mx-auto py-16 md:py-24 max-w-4xl">
       <header className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
+        <h1 className="page-title mb-4">
           The ZenMicro Blog
         </h1>
-        <p className="text-white/70 text-lg">
+        <p className="text-muted text-lg">
           Platform engineering, CI/CD, Kubernetes, and developer experience.
         </p>
       </header>
 
       {posts.length === 0 ? (
-        <p className="text-white/60">No posts yet. Check back soon.</p>
+        <p className="text-muted">No posts yet. Check back soon.</p>
       ) : (
         <ul className="flex flex-col gap-6">
           {posts.map((post) => (
             <li
               key={post.slug}
-              className="border border-white/10 rounded-2xl p-6 bg-white/5 hover:bg-white/10 transition-colors"
+              className="card p-6 hover:border-white/30 transition-colors"
             >
               <Link href={`/blog/${post.slug}`} className="block">
-                <p className="text-white/50 text-sm mb-2">
+                <p className="text-muted text-sm mb-2">
                   {formatPostDate(post.date)}
                   {post.author ? ` • ${post.author}` : ""}
                 </p>
@@ -42,14 +42,14 @@ export default function BlogIndexPage() {
                   {post.title}
                 </h2>
                 {post.excerpt && (
-                  <p className="text-white/70">{post.excerpt}</p>
+                  <p className="text-muted">{post.excerpt}</p>
                 )}
                 {post.tags && post.tags.length > 0 && (
                   <div className="flex gap-2 mt-4 flex-wrap">
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs px-2 py-1 rounded-full bg-[#247CF8]/20 text-[#247CF8]"
+                        className="text-xs px-2 py-1 rounded border border-line text-muted"
                       >
                         {tag}
                       </span>

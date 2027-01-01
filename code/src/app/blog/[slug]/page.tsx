@@ -67,24 +67,24 @@ export default async function BlogPostPage({ params }: PageProps) {
   const html = await renderMarkdown(post.content);
 
   return (
-    <article className="container mx-auto px-4 py-12 max-w-3xl">
+    <article className="container mx-auto py-16 md:py-24 max-w-3xl">
       <Link
         href="/blog"
-        className="text-[#247CF8] text-sm hover:underline inline-block mb-8"
+        className="text-brand-light text-sm hover:underline inline-block mb-8"
       >
         ← Back to all posts
       </Link>
 
       <header className="mb-10">
-        <p className="text-white/50 text-sm mb-3">
+        <p className="text-muted text-sm mb-3">
           {formatPostDate(post.date)}
           {post.author ? ` • ${post.author}` : ""}
         </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="text-4xl md:text-5xl leading-tight mb-4">
           {post.title}
         </h1>
         {post.excerpt && (
-          <p className="text-white/70 text-lg">{post.excerpt}</p>
+          <p className="text-muted text-lg">{post.excerpt}</p>
         )}
       </header>
 

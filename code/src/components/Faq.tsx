@@ -2,25 +2,25 @@ import { faqs } from "@/lib/content";
 
 const Faq = () => {
   return (
-    <section className="container mx-auto text-white md:py-16 py-10">
-      <h2 className="lg:text-[48px] md:text-[40px] sm:text-[30px] text-[24px] font-bold mb-10 leading-[1.1] text-center">
-        Frequently asked questions
-      </h2>
-      <div className="max-w-3xl mx-auto space-y-4">
-        {faqs.map((faq) => (
-          <details
-            key={faq.question}
-            className="group bg-[#717171]/[0.08] rounded-[12px] border border-white/5 p-6"
-          >
-            <summary className="cursor-pointer list-none flex justify-between items-center gap-4 text-lg font-semibold">
-              {faq.question}
-              <span className="text-[#247CF8] text-2xl transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <p className="text-white/70 mt-4">{faq.answer}</p>
-          </details>
-        ))}
+    <section className="border-t border-line">
+      <div className="container grid gap-10 py-20 md:py-28 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <h2 className="section-title">Frequently asked questions</h2>
+        <div className="border-b border-line">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group border-t border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-brand-light [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <span
+                  className="text-2xl font-normal text-brand-light group-open:rotate-45"
+                  aria-hidden
+                >
+                  +
+                </span>
+              </summary>
+              <p className="pb-6 pr-10 leading-relaxed text-muted">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { FiCheck } from "react-icons/fi";
 import { pageMetadata } from "@/lib/metadata";
-import design1 from "@/images/Ellipse 2.svg";
-import design2 from "@/images/new/Ellipse 6.png";
 import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/Contact";
 import { SITE_URL, company, offerings, tools } from "@/lib/content";
@@ -31,11 +29,11 @@ const servicesJsonLd = {
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <h3 className="text-lg font-semibold mb-3 text-[#247CF8]">{title}</h3>
-      <ul className="space-y-2 text-white/80">
+      <h3 className="text-base">{title}</h3>
+      <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">
         {items.map((item) => (
           <li key={item} className="flex gap-3">
-            <span className="text-[#30cba1]">✓</span>
+            <FiCheck className="mt-1 size-4 shrink-0 text-brand-light" aria-hidden />
             <span>{item}</span>
           </li>
         ))}
@@ -46,53 +44,50 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 export default function ServicesPage() {
   return (
-    <div className="relative overflow-hidden">
+    <div>
       <JsonLd data={servicesJsonLd} />
 
-      <section className="container mx-auto text-white md:pt-20 pt-10 pb-10 text-center">
-        <p className="uppercase tracking-widest text-sm text-[#247CF8] mb-4">
-          Services
-        </p>
-        <h1 className="lg:text-[56px] md:text-[40px] text-[28px] font-bold leading-[1.1] mb-6 max-w-4xl mx-auto">
-          Simpler delivery platforms, less cognitive load
-        </h1>
-        <p className="text-white/70 text-lg max-w-3xl mx-auto">
-          {company.description}
-        </p>
-        <nav className="flex flex-wrap justify-center gap-3 mt-10">
-          {offerings.map((offering) => (
-            <a
-              key={offering.id}
-              href={`#${offering.id}`}
-              className="px-5 py-2 rounded-full border border-white/20 hover:bg-white/10 transition-colors"
-            >
-              {offering.name}
-            </a>
-          ))}
-        </nav>
+      <section className="border-b border-line bg-gradient-to-b from-navy to-[#14265C]">
+        <div className="container py-16 md:py-24">
+          <p className="mb-4 font-medium text-brand-light">Services</p>
+          <h1 className="page-title max-w-4xl">
+            Simpler delivery platforms, less cognitive load
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
+            {company.description}
+          </p>
+          <nav className="mt-8 flex flex-wrap gap-3" aria-label="Services">
+            {offerings.map((offering) => (
+              <a
+                key={offering.id}
+                href={`#${offering.id}`}
+                className="btn btn-secondary"
+              >
+                {offering.name}
+              </a>
+            ))}
+          </nav>
+        </div>
       </section>
 
-      <div className="container mx-auto text-white space-y-12 md:py-10 py-5">
-        {offerings.map((offering, index) => (
+      <div className="container">
+        {offerings.map((offering) => (
           <section
             key={offering.id}
             id={offering.id}
-            className="scroll-mt-32 bg-[#717171]/[0.08] rounded-[12px] border border-white/5 md:p-12 p-6"
+            className="scroll-mt-[71px] border-t border-line py-16 first:border-t-0 md:py-24"
           >
-            <p className="text-[#247CF8] font-mono text-sm mb-2">
-              0{index + 1}
-            </p>
-            <h2 className="lg:text-[40px] md:text-[32px] text-[24px] font-bold mb-4 leading-[1.1]">
-              {offering.name}
-            </h2>
-            <p className="text-white/80 text-lg mb-6 max-w-4xl">
-              {offering.description}
-            </p>
-            <p className="text-white/60 mb-10 max-w-4xl">
-              <span className="font-semibold text-white">Who it&apos;s for: </span>
-              {offering.forWho}
-            </p>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
+              <h2 className="section-title">{offering.name}</h2>
+              <div>
+                <p className="text-lg leading-relaxed">{offering.description}</p>
+                <p className="mt-5 leading-relaxed text-muted">
+                  <span className="font-medium text-white">Who it&apos;s for: </span>
+                  {offering.forWho}
+                </p>
+              </div>
+            </div>
+            <div className="card mt-10 grid gap-10 p-6 md:grid-cols-3 md:gap-8 md:p-8">
               <List title="What we do" items={offering.activities} />
               <List title="What you get" items={offering.deliverables} />
               <List title="Outcomes" items={offering.outcomes} />
@@ -101,41 +96,21 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <section className="container mx-auto text-white text-center py-10">
-        <h2 className="md:text-[32px] text-[22px] font-semibold mb-4">
-          Tools we work with
-        </h2>
-        <p className="text-white/70 max-w-3xl mx-auto mb-8">
-          {tools.join(" · ")}
-        </p>
-        <Link
-          href="/contact-us"
-          className="inline-flex px-6 py-3 rounded-[12px] bg-[#247CF8] hover:bg-[#1e6ad6] transition-colors text-white"
-        >
-          Book a Consultation
-        </Link>
+      <section className="border-t border-line">
+        <div className="container flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="text-2xl md:text-3xl">Tools we work with</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+              {tools.join(" · ")}
+            </p>
+          </div>
+          <Link href="/contact-us" className="btn btn-primary">
+            Book a Consultation
+          </Link>
+        </div>
       </section>
 
       <Contact />
-
-      <div className="absolute top-1 left-1/2 -translate-x-1/2 -z-10">
-        <Image
-          height={470}
-          width={470}
-          alt=""
-          src={design1}
-          className="md:w-[6310px] sm:w-[437px] xs:w-[350px] w-[310px] md:h-[681px] h-auto z-0 rotate-[43deg] blur-3xl md:scale-x-110 scale-x-100 scale-y-150"
-        />
-      </div>
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 -z-10">
-        <Image
-          height={470}
-          width={470}
-          alt=""
-          src={design2}
-          className="sm:w-[435px] xs:w-[400px] w-[310px] md:h-[456px] h-auto z-0 md:rotate-[44deg] blur-3xl scale-150"
-        />
-      </div>
     </div>
   );
 }

@@ -16,37 +16,22 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-100 flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
-        <div className="mb-8">
-          <h1 className="text-9xl font-bold text-red-600 mb-4">500</h1>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Something went wrong!</h2>
-          <p className="text-lg text-gray-600 mb-8">
-            We encountered an unexpected error. Please try again or contact support if the problem persists.
-          </p>
-        </div>
-        
-        <div className="space-y-4">
-          <button
-            onClick={() => reset()}
-            className="inline-block bg-red-600 text-white px-8 py-3 rounded-lg hover:bg-red-700 transition-colors font-medium mr-4"
-          >
-            Try Again
-          </button>
-          
-          <Link 
-            href="/"
-            className="inline-block bg-gray-600 text-white px-8 py-3 rounded-lg hover:bg-gray-700 transition-colors font-medium"
-          >
-            Go Home
-          </Link>
-          
-          <div className="text-sm text-gray-500 mt-4">
-            <Link href="/contact-us" className="hover:text-red-600">
-              Contact Support
-            </Link>
-          </div>
-        </div>
+    <div className="container py-24 md:py-36">
+      <p className="font-medium text-brand-light">Error 500</p>
+      <h1 className="page-title mt-3">Something went wrong</h1>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        We encountered an unexpected error. Please try again or contact support if the problem persists.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button onClick={() => reset()} className="btn btn-primary">
+          Try Again
+        </button>
+        <Link href="/" className="btn btn-secondary">
+          Go Home
+        </Link>
+        <Link href="/contact-us" className="btn border-transparent text-muted hover:text-white">
+          Contact Support
+        </Link>
       </div>
     </div>
   );

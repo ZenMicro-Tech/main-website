@@ -34,6 +34,14 @@ export default {
      screens:{
       xs:"450px"
      },
+      keyframes: {
+        "line-in": {
+          from: { opacity: "0", transform: "translateX(-8px)" },
+        },
+      },
+      animation: {
+        "line-in": "line-in 0.4s ease-out backwards",
+      },
      fontFamily: {
       sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
       mono: ['var(--font-geist-mono)', 'monospace'],

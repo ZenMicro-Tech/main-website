@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { FiCheck } from "react-icons/fi";
 import { pageMetadata } from "@/lib/metadata";
+import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/Contact";
 import { SITE_URL, company, offerings, tools } from "@/lib/content";
@@ -87,11 +88,11 @@ export default function ServicesPage() {
                 </p>
               </div>
             </div>
-            <div className="card mt-10 grid gap-10 p-6 md:grid-cols-3 md:gap-8 md:p-8">
+            <Reveal className="card mt-10 grid gap-10 p-6 md:grid-cols-3 md:gap-8 md:p-8">
               <List title="What we do" items={offering.activities} />
               <List title="What you get" items={offering.deliverables} />
               <List title="Outcomes" items={offering.outcomes} />
-            </div>
+            </Reveal>
           </section>
         ))}
       </div>

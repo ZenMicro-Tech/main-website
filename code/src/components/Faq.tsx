@@ -11,7 +11,7 @@ const Faq = () => {
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-brand-light [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <span
-                  className="text-2xl font-normal text-brand-light group-open:rotate-45"
+                  className="text-2xl font-normal text-brand-light transition-transform group-open:rotate-45"
                   aria-hidden
                 >
                   +

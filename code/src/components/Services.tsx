@@ -10,6 +10,7 @@ import {
   SiTerraform,
   SiHelm,
 } from "react-icons/si";
+import Reveal from "@/components/Reveal";
 import { trackServiceInquiry } from "@/lib/analytics";
 import { approach, offerings, painPoints, tools } from "@/lib/content";
 
@@ -43,7 +44,7 @@ const Services = () => {
         </div>
         <div>
           {painPoints.map((point) => (
-            <div
+            <Reveal
               key={point.title}
               className="border-t border-line py-7 first:border-t-0 first:pt-0 last:pb-0"
             >
@@ -51,7 +52,7 @@ const Services = () => {
               <p className="mt-2 leading-relaxed text-muted">
                 {point.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -65,8 +66,12 @@ const Services = () => {
             commit to production.
           </p>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {offerings.map((offering) => (
-              <div key={offering.id} className="card flex flex-col p-6 md:p-8">
+            {offerings.map((offering, index) => (
+              <Reveal
+                key={offering.id}
+                delay={index * 0.1}
+                className="card flex flex-col p-6 transition-colors hover:border-white/30 md:p-8"
+              >
                 <div className="text-brand-light">{offeringIcons[offering.id]}</div>
                 <h3 className="mt-5 text-xl">{offering.name}</h3>
                 <p className="mb-6 mt-3 leading-relaxed text-muted">
@@ -74,14 +79,17 @@ const Services = () => {
                 </p>
                 <Link
                   href={`/services#${offering.id}`}
-                  className="mt-auto inline-flex items-center gap-2 self-start font-medium text-brand-light transition-colors hover:text-white"
+                  className="group mt-auto inline-flex items-center gap-2 self-start font-medium text-brand-light transition-colors hover:text-white"
                   onClick={() => trackServiceInquiry(offering.name)}
                 >
                   Learn more
                   <span className="sr-only"> about {offering.name}</span>
-                  <FiArrowRight aria-hidden />
+                  <FiArrowRight
+                    className="transition-transform motion-safe:group-hover:translate-x-1"
+                    aria-hidden
+                  />
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -92,13 +100,18 @@ const Services = () => {
         <h2 className="section-title">Our approach</h2>
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {approach.map((step, index) => (
-            <li key={step.title} className="border-t border-white/25 pt-5">
+            <Reveal
+              as="li"
+              key={step.title}
+              delay={index * 0.1}
+              className="border-t border-white/25 pt-5"
+            >
               <span className="text-brand-light">{index + 1}</span>
               <h3 className="mt-3 text-xl">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">
                 {step.description}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>

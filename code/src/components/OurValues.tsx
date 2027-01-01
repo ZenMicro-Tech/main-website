@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const values = [
   {
     name: "Passion",
@@ -27,13 +29,13 @@ const OurValues = () => {
       <h2 className="section-title">Our values</h2>
       <div>
         {values.map(({ name, description }) => (
-          <div
+          <Reveal
             key={name}
             className="grid gap-3 border-t border-line py-8 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[1fr_3fr] sm:gap-8"
           >
             <h3 className="text-xl">{name}</h3>
             <p className="leading-relaxed text-muted">{description}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

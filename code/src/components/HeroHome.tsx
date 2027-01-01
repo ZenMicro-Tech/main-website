@@ -49,8 +49,12 @@ const HeroHome = () => {
               what your developers need to know
             </p>
             <div className="space-y-3 p-5 font-mono text-[13px] sm:p-6 sm:text-[15px]">
-              {terminalLines.map((line) => (
-                <p key={line.text} className={line.className}>
+              {terminalLines.map((line, index) => (
+                <p
+                  key={line.text}
+                  className={`motion-safe:animate-line-in ${line.className}`}
+                  style={{ animationDelay: `${0.4 + index * 0.45}s` }}
+                >
                   {line.text}
                 </p>
               ))}
